@@ -46,3 +46,7 @@ paths:
     $ref: "./business_delete.yaml"
   /individuals/self-assessment-test-support/itsa-status/{nino}/{taxYear}:
     $ref: "./itsa_status_create_amend.yaml"
+  {{#if (enabled "sa_prepopulation_docs")}}
+  /individuals/self-assessment-test-support/deductions/cis/{nino}/{taxYear}:
+    $ref: "./cis_deductions_create.yaml"
+  {{/if}}
