@@ -1,0 +1,22 @@
+{
+  "taxCodeComponents": {
+    "selfAssessmentUnderpayment": [
+      {
+        "id": 1234567891
+      }
+    ],
+    "payeUnderpayment": [
+      {
+        "id": 1234567892
+      }
+    ],
+    "debt": [
+      {
+        "id": 1234567893
+      }
+    ],
+    "inYearAdjustment": {
+      "id": 1234567894
+    }
+  }
+}

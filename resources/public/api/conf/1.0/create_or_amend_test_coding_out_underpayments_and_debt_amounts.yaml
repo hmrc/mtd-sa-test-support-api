@@ -1,0 +1,81 @@
+post:
+  summary: Create or Amend Test Coding Out Underpayments and Debt Amounts
+  description: |
+    This endpoint enables you to create or amend test HMRC-held coding out underpayments and debt amounts for a specified customer and tax year within the Sandbox environment. The data simulates coding out underpayments and debt amounts held by HMRC for collection through the customer’s PAYE tax code.
+        
+     A National Insurance number and tax year must be provided.
+    
+    This endpoint is only available for tax years 2026-27 onwards. Test data is automatically purged from the database 7 days after creation.
+
+  tags:
+    - Coding Out Underpayments and Debts
+
+  security:
+    - User-Restricted:
+        - write:self-assessment
+
+  parameters:
+    - $ref: './common/pathParameters.yaml#/components/parameters/nino'
+    - $ref: './common/pathParameters.yaml#/components/parameters/taxYear26271'
+    - $ref: './common/headers.yaml#/components/parameters/acceptHeader'
+    - $ref: './common/headers.yaml#/components/parameters/authorizationWriteScopeHeader'
+
+  requestBody:
+    content:
+      application/json:
+        schema:
+          $ref: './schemas/createOrAmendTestCodingOutUnderpaymentsAndDebtAmounts/create_amend_request.json'
+        examples:
+          example-1:
+            description:
+            value:
+              $ref: './examples/createOrAmendTestCodingOutUnderpaymentsAndDebtAmounts/create_amend_request.json'
+
+  responses:
+    200:
+      description: Success
+      headers:
+        X-CorrelationId:
+          $ref: './common/headers.yaml#/components/parameters/correlationId'
+      content:
+        application/json:
+          schema:
+            $ref: './schemas/createOrAmendTestCodingOutUnderpaymentsAndDebtAmounts/create_amend_response.json'
+          example:
+            $ref: './examples/createOrAmendTestCodingOutUnderpaymentsAndDebtAmounts/create_amend_response.json'
+
+    400:
+      description: Bad Request
+      headers:
+        X-CorrelationId:
+          $ref: './common/headers.yaml#/components/parameters/correlationId'
+      content:
+        application/json:
+          schema:
+            $ref: './schemas/error_response.yaml'
+          examples:
+            FORMAT_NINO:
+              $ref: './common/errors.yaml#/components/examples/formatNino'
+            FORMAT_TAX_YEAR:
+              $ref: './common/errors.yaml#/components/examples/formatTaxYear'
+            FORMAT_VALUE:
+              $ref: './common/errors.yaml#/components/examples/formatValue'
+            RULE_TAX_YEAR_RANGE_INVALID:
+              $ref: './common/errors.yaml#/components/examples/ruleTaxYearRangeInvalid'
+            RULE_TAX_YEAR_NOT_SUPPORTED:
+              $ref: './common/errors.yaml#/components/examples/ruleTaxYearNotSupported'
+            RULE_INCORRECT_OR_EMPTY_BODY_SUBMITTED:
+              $ref: './common/errors.yaml#/components/examples/ruleIncorrectOrEmptyBodySubmitted'
+
+    403:
+      description: Forbidden
+      headers:
+        X-CorrelationId:
+          $ref: './common/headers.yaml#/components/parameters/correlationId'
+      content:
+        application/json:
+          schema:
+            $ref: './schemas/error_response.yaml'
+          examples:
+            CLIENT_OR_AGENT_NOT_AUTHORISED:
+              $ref: './common/errors.yaml#/components/examples/clientOrAgentNotAuthorised'

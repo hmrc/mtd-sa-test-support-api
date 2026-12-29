@@ -76,6 +76,13 @@ components:
         code: FORMAT_COUNTRY_CODE
         message: The provided country code is invalid
 
+    formatValue:
+      description: |
+        One or more values have been added with the incorrect format.
+      value:
+        code: FORMAT_VALUE
+        message: One or more values have been added with the incorrect format.
+
     missingPostcode:
       description: |
         The businessAddressPostcode is mandatory when businessAddressCountryCode is "GB".
@@ -109,6 +116,13 @@ components:
       value:
         code: RULE_TAX_YEAR_RANGE_INVALID
         message: The tax year range is invalid
+
+    ruleTaxYearNotSupported:
+      description: |
+        The specified tax year is not supported. That is, the tax year specified is before the minimum tax year value.
+      value:
+        code: RULE_TAX_YEAR_NOT_SUPPORTED
+        message: The specified tax year is not supported. Either the tax year specified is before the minimum tax year value, or it is after the maximum tax year value.
 
     missingFirstAccountingPeriodStartDate:
       description: When firstAccountingPeriodEndDate is provided, firstAccountingPeriodStartDate must also be provided.
