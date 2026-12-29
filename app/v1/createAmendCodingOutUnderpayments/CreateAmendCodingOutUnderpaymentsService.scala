@@ -17,7 +17,7 @@
 package v1.createAmendCodingOutUnderpayments
 
 import api.controllers.RequestContext
-import api.models.errors.{InternalError, MtdError}
+import api.models.errors.MtdError
 import api.services.{BaseService, ServiceOutcome}
 import cats.implicits.toBifunctorOps
 import v1.createAmendCodingOutUnderpayments.model.request.CreateAmendCodingOutUnderpaymentsRequestData
@@ -34,9 +34,6 @@ class CreateAmendCodingOutUnderpaymentsService @Inject() (connector: CreateAmend
       rc: RequestContext): Future[ServiceOutcome[CreateAmendCodingOutUnderpaymentsResponse]] =
     connector.createAmendCodingOutUnderpayments(request).map(_.leftMap(mapDownstreamErrors(stubErrorMap)))
 
-  private val stubErrorMap: Map[String, MtdError] = Map(
-    "SERVER_ERROR"        -> InternalError,
-    "SERVICE_UNAVAILABLE" -> InternalError
-  )
+  private val stubErrorMap: Map[String, MtdError] = Map.empty
 
 }

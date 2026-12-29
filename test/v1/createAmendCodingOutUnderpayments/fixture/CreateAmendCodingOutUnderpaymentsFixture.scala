@@ -53,15 +53,15 @@ object CreateAmendCodingOutUnderpaymentsFixture {
       |{
       |  "taxCodeComponents": {
       |    "selfAssessmentUnderpayment": [
-      |      { "componentIdentifier": "1234567891", "amount": 1999.99, "relatedTaxYear": "2026-27", "submittedOn": "2027-01-24T14:15:22.544Z" }
+      |      { "componentIdentifier": "1234567891" }
       |    ],
       |    "payeUnderpayment": [
-      |      { "componentIdentifier": "1234567892", "amount": 1999.99, "relatedTaxYear": "2026-27", "submittedOn": "2027-01-24T14:15:22.544Z" }
+      |      { "componentIdentifier": "1234567892" }
       |    ],
       |    "debt": [
-      |      { "componentIdentifier": "1234567893", "amount": 1999.99, "relatedTaxYear": "2026-27", "submittedOn": "2027-01-24T14:15:22.544Z" }
+      |      { "componentIdentifier": "1234567893" }
       |    ],
-      |    "inYearAdjustment": { "componentIdentifier": "1234567894", "amount": 1999.99, "relatedTaxYear": "2026-27", "submittedOn": "2027-01-24T14:15:22.544Z" }
+      |    "inYearAdjustment": { "componentIdentifier": "1234567894" }
       |  }
       |}
     """.stripMargin
@@ -69,10 +69,10 @@ object CreateAmendCodingOutUnderpaymentsFixture {
 
   val responseModel: CreateAmendCodingOutUnderpaymentsResponse = CreateAmendCodingOutUnderpaymentsResponse(
     taxCodeComponents = TaxCodeComponentIds(
-      selfAssessmentUnderpayment = Some(List(TaxCodeComponentId(1234567891L))),
-      payeUnderpayment = Some(List(TaxCodeComponentId(1234567892L))),
-      debt = Some(List(TaxCodeComponentId(1234567893L))),
-      inYearAdjustment = Some(TaxCodeComponentId(1234567894L))
+      selfAssessmentUnderpayment = Some(List(TaxCodeComponentId(BigInt("1234567891")))),
+      payeUnderpayment = Some(List(TaxCodeComponentId(BigInt("1234567892")))),
+      debt = Some(List(TaxCodeComponentId(BigInt("1234567893")))),
+      inYearAdjustment = Some(TaxCodeComponentId(BigInt("1234567894")))
     )
   )
 

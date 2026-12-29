@@ -16,12 +16,10 @@
 
 package v1.createAmendCodingOutUnderpayments.model.response
 
-import play.api.libs.json.{Json, OWrites, Reads}
+import play.api.libs.json.{Json, OFormat}
 
 case class CreateAmendCodingOutUnderpaymentsResponse(taxCodeComponents: TaxCodeComponentIds)
 
 object CreateAmendCodingOutUnderpaymentsResponse {
-  implicit val reads: Reads[CreateAmendCodingOutUnderpaymentsResponse] = Json.reads[CreateAmendCodingOutUnderpaymentsResponse]
-
-  implicit val writes: OWrites[CreateAmendCodingOutUnderpaymentsResponse] = Json.writes[CreateAmendCodingOutUnderpaymentsResponse]
+  implicit val format: OFormat[CreateAmendCodingOutUnderpaymentsResponse] = Json.format[CreateAmendCodingOutUnderpaymentsResponse]
 }

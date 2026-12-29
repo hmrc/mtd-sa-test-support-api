@@ -51,26 +51,16 @@ class CreateAmendCodingOutUnderpaymentsServiceSpec extends ServiceSpec {
     }
 
     "the connector call is unsuccessful" should {
-      "map errors according to spec" when {
-        def serviceError(downstreamErrorCode: String, error: MtdError): Unit =
-          s"a $downstreamErrorCode error is returned from the service" in new Test {
-            MockCreateAmendCodingOutUnderpaymentsConnector
-              .createAmendCodingOutUnderpayments(requestData)
-              .returns(
-                Future.successful(Left(ResponseWrapper(correlationId, DownstreamErrors.single(DownstreamErrorCode(downstreamErrorCode)))))
-              )
+      "return an InternalError" when {
+        "an unmapped downstream error is returned" in new Test {
+          MockCreateAmendCodingOutUnderpaymentsConnector
+            .createAmendCodingOutUnderpayments(requestData)
+            .returns(Future.successful(Left(ResponseWrapper(correlationId, DownstreamErrors.single(DownstreamErrorCode("UNMAPPED"))))))
 
-            val result: ServiceOutcome[CreateAmendCodingOutUnderpaymentsResponse] = await(service.createAmendCodingOutUnderpayments(requestData))
+          val result: ServiceOutcome[CreateAmendCodingOutUnderpaymentsResponse] = await(service.createAmendCodingOutUnderpayments(requestData))
 
-            result shouldBe Left(ErrorWrapper(correlationId, error))
-          }
-
-        val errorMap: Seq[(String, MtdError)] = List(
-          "SERVER_ERROR"        -> InternalError,
-          "SERVICE_UNAVAILABLE" -> InternalError
-        )
-
-        errorMap.foreach(serviceError.tupled)
+          result shouldBe Left(ErrorWrapper(correlationId, InternalError))
+        }
       }
     }
   }

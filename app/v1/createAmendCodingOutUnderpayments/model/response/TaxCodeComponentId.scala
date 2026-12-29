@@ -18,10 +18,10 @@ package v1.createAmendCodingOutUnderpayments.model.response
 
 import play.api.libs.json.*
 
-case class TaxCodeComponentId(id: Long)
+case class TaxCodeComponentId(id: BigInt)
 
 object TaxCodeComponentId {
-  implicit val reads: Reads[TaxCodeComponentId] = (__ \ "componentIdentifier").read[String].map(id => TaxCodeComponentId(id.toLong))
+  implicit val reads: Reads[TaxCodeComponentId] = (__ \ "componentIdentifier").read[String].map(id => TaxCodeComponentId(BigInt(id)))
 
   implicit val writes: OWrites[TaxCodeComponentId] = Json.writes[TaxCodeComponentId]
 }

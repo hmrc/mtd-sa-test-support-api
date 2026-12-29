@@ -16,7 +16,7 @@
 
 package v1.createAmendCodingOutUnderpayments.model.response
 
-import play.api.libs.json.{Json, OWrites, Reads}
+import play.api.libs.json.{Json, OFormat}
 
 case class TaxCodeComponentIds(selfAssessmentUnderpayment: Option[Seq[TaxCodeComponentId]],
                                payeUnderpayment: Option[Seq[TaxCodeComponentId]],
@@ -24,7 +24,5 @@ case class TaxCodeComponentIds(selfAssessmentUnderpayment: Option[Seq[TaxCodeCom
                                inYearAdjustment: Option[TaxCodeComponentId])
 
 object TaxCodeComponentIds {
-  implicit val reads: Reads[TaxCodeComponentIds] = Json.reads[TaxCodeComponentIds]
-
-  implicit val writes: OWrites[TaxCodeComponentIds] = Json.writes[TaxCodeComponentIds]
+  implicit val format: OFormat[TaxCodeComponentIds] = Json.format[TaxCodeComponentIds]
 }
