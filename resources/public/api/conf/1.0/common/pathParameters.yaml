@@ -42,3 +42,14 @@ components:
         format: "YYYY-YY"
         example: "2023-24"
       required: true
+
+    taxYearMinimum202627:
+      name: taxYear
+      in: path
+      description: |
+        The tax year to which the data applies. The start year and end year must not span two tax years. The minimum tax year is 2026-27. No gaps are allowed, for example, 2026-28 is not valid.
+      schema:
+        type: string
+        format: "YYYY-YY"
+        example: "2026-27"
+      required: true

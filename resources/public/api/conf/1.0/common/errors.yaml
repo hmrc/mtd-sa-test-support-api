@@ -195,6 +195,54 @@ components:
         code: DUPLICATE_SUBMITTED_ON
         message: The provided submittedOn values are not unique
 
+    formatContractorName:
+      description: The format of the supplied contractor name is not valid.
+      value:
+        code: FORMAT_CONTRACTOR_NAME
+        message: The provided contractor name is invalid
+
+    formatEmployerRef:
+      description: The format of the supplied employer reference number is not valid.
+      value:
+        code: FORMAT_EMPLOYER_REFERENCE
+        message: The provided employer reference number is invalid
+
+    formatValue:
+      description: One or more values have been added with the incorrect format.
+      value:
+        code: FORMAT_VALUE
+        message: The value must be between 0 and 99999999999.99
+
+    ruleTaxYearNotSupported:
+      description: The specified tax year is not supported. The tax year specified is before the minimum tax year value.
+      value:
+        code: RULE_TAX_YEAR_NOT_SUPPORTED
+        message: The tax year specified does not lie within the supported range
+
+    ruleUnalignedDeductionsPeriod:
+      description: The deduction periods do not align with the specified tax year.
+      value:
+        code: RULE_UNALIGNED_DEDUCTIONS_PERIOD
+        message: The deduction periods do not align with the specified tax year
+
+    ruleDeductionsDateRangeInvalid:
+      description: The deduction period is not aligned from the 6th of one month to the 5th of the following month.
+      value:
+        code: RULE_DEDUCTIONS_DATE_RANGE_INVALID
+        message: The deduction period must start on the 6th of one month and end on the 5th of the following month
+
+    ruleDuplicatePeriod:
+      description: More than one deduction period has been supplied or exists for the same month or period.
+      value:
+        code: RULE_DUPLICATE_PERIOD
+        message: More than one deduction period has been supplied or exists for the same month or period
+
+    ruleMissingDeductionOrGrossAmount:
+      description: One or more deduction periods include neither deductionAmount nor grossAmountPaid.
+      value:
+        code: RULE_MISSING_DEDUCTION_OR_GROSS_AMOUNT
+        message: At least one of deductionAmount or grossAmountPaid must be supplied
+
     # 403
 
     clientOrAgentNotAuthorised:

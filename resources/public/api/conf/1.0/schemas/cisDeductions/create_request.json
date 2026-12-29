@@ -1,0 +1,70 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "title": "Create Test CIS Deductions Request",
+  "type": "object",
+  "properties": {
+    "contractorName": {
+      "type": "string",
+      "description": "The name of the contractor the subcontractor worked for. Must not be empty or contain only whitespace.",
+      "pattern": "^.{1,105}$",
+      "example": "ABC Ltd"
+    },
+    "employerRef": {
+      "type": "string",
+      "description": "A unique identifier, the contractor reference number.",
+      "pattern": "^[0-9]{3}\\/[^ ].{0,9}$",
+      "example": "123/AB56797"
+    },
+    "periodData": {
+      "type": "array",
+      "description": "List of deductions for the contractor. Each deduction must include at least one of deductionAmount or grossAmountPaid.",
+      "minItems": 1,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "properties": {
+          "deductionFromDate": {
+            "type": "string",
+            "description": "The From date when the deduction was made within the CIS tax year period, in the format YYYY-MM-DD.",
+            "format": "date",
+            "example": "2026-04-06"
+          },
+          "deductionToDate": {
+            "type": "string",
+            "description": "The To date when the deduction was made within the CIS tax year period, in the format YYYY-MM-DD.",
+            "format": "date",
+            "example": "2026-05-05"
+          },
+          "deductionAmount": {
+            "type": "number",
+            "description": "The amount of tax deducted by the contractor. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+            "multipleOf": 0.01,
+            "minimum": 0,
+            "maximum": 99999999999.99,
+            "example": 1999.99
+          },
+          "costOfMaterials": {
+            "type": "number",
+            "description": "The cost of materials incurred under CIS. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+            "multipleOf": 0.01,
+            "minimum": 0,
+            "maximum": 99999999999.99,
+            "example": 1999.99
+          },
+          "grossAmountPaid": {
+            "type": "number",
+            "description": "The gross amount paid under CIS. The value must be between 0 and 99999999999.99 up to 2 decimal places.",
+            "multipleOf": 0.01,
+            "minimum": 0,
+            "maximum": 99999999999.99,
+            "example": 1999.99
+          }
+        },
+        "required": ["deductionFromDate", "deductionToDate"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["contractorName", "employerRef", "periodData"],
+  "additionalProperties": false
+}
