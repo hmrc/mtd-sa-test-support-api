@@ -1,4 +1,4 @@
-post:
+put:
   summary: Create or Amend Test Coding Out Underpayments and Debt Amounts
   description: |
     This endpoint enables you to create or amend test HMRC-held coding out underpayments and debt amounts for a specified customer and tax year within the Sandbox environment. The data simulates coding out underpayments and debt amounts held by HMRC for collection through the customer’s PAYE tax code.
@@ -16,7 +16,7 @@ post:
 
   parameters:
     - $ref: './common/pathParameters.yaml#/components/parameters/nino'
-    - $ref: './common/pathParameters.yaml#/components/parameters/taxYear26271'
+    - $ref: './common/pathParameters.yaml#/components/parameters/taxYear2627'
     - $ref: './common/headers.yaml#/components/parameters/acceptHeader'
     - $ref: './common/headers.yaml#/components/parameters/authorizationWriteScopeHeader'
 
