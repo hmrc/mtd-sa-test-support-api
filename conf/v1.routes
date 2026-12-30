@@ -19,3 +19,6 @@ POST        /business/:nino                                     v1.createTestBus
 
 # ITSA Status Routes
 POST        /itsa-status/:nino/:taxYear                         v1.createAmendItsaStatus.CreateAmendItsaStatusController.handleRequest(nino: String, taxYear: String)
+
+# Coding Out Underpayments Routes
+PUT         /accounts/self-assessment/:nino/:taxYear/collection/tax-code     v1.createAmendCodingOutUnderpayments.CreateAmendCodingOutUnderpaymentsController.handleRequest(nino: String, taxYear: String)
