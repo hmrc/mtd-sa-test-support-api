@@ -1,0 +1,103 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "title": "Create or Amend Coding Out underpayment and debt amounts",
+  "description": "Create or Amend Coding Out underpayment and debt amounts",
+  "type": "object",
+  "properties": {
+    "taxCodeComponents": {
+      "type": "object",
+      "description": "Object containing details of coding out underpayments and debt amounts held by HMRC.",
+      "properties": {
+        "selfAssessmentUnderpayment": {
+          "type": "array",
+          "description": "Array containing details of coded out Self Assessment underpayments.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "description": "A unique identifier generated for the tax code component. The value must be between 1 and 999999999999999.",
+                "type": "integer",
+                "multipleOf": 1,
+                "minimum": 1,
+                "maximum": 999999999999999,
+                "example": 1234567891
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "id"
+            ]
+          },
+          "additionalItems": false
+        },
+        "payeUnderpayment": {
+          "type": "array",
+          "description": "Array containing details of coded out PAYE underpayments.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "description": "A unique identifier generated for the tax code component. The value must be between 1 and 999999999999999.",
+                "type": "integer",
+                "multipleOf": 1,
+                "minimum": 1,
+                "maximum": 999999999999999,
+                "example": 1234567892
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "id"
+            ]
+          },
+          "additionalItems": false
+        },
+        "debt": {
+          "type": "array",
+          "description": "Array containing details of coded out debts.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "description": "A unique identifier generated for the tax code component. The value must be between 1 and 999999999999999.",
+                "type": "integer",
+                "multipleOf": 1,
+                "minimum": 1,
+                "maximum": 999999999999999,
+                "example": 1234567893
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "id"
+            ]
+          },
+          "additionalItems": false
+        },
+        "inYearAdjustment": {
+          "type": "object",
+          "description": "Object containing details of coded out in-year adjustments.",
+          "properties": {
+            "id": {
+              "description": "A unique identifier generated for the tax code component. The value must be between 1 and 999999999999999.",
+              "type": "integer",
+              "multipleOf": 1,
+              "minimum": 1,
+              "maximum": 999999999999999,
+              "example": 1234567894
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "id"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "taxCodeComponents"
+  ],
+  "additionalProperties": false
+}

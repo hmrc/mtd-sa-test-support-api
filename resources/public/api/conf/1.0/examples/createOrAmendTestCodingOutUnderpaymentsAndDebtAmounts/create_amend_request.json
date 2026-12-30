@@ -1,0 +1,26 @@
+{
+  "taxCodeComponents": {
+    "selfAssessmentUnderpayment": [
+      {
+        "amount": 89.78,
+        "relatedTaxYear": "2025-26"
+      }
+    ],
+    "payeUnderpayment": [
+      {
+        "amount": 14.45,
+        "relatedTaxYear": "2025-26"
+      }
+    ],
+    "debt": [
+      {
+        "amount": 12.01,
+        "relatedTaxYear": "2025-26"
+      }
+    ],
+    "inYearAdjustment": {
+      "amount": 75.99,
+      "relatedTaxYear": "2026-27"
+    }
+  }
+}
