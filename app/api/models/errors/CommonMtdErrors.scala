@@ -140,3 +140,17 @@ object InvalidAcceptHeaderError extends MtdError("ACCEPT_HEADER_INVALID", "The a
 object UnsupportedVersionError extends MtdError("NOT_FOUND", "The requested resource could not be found", NOT_FOUND)
 
 object InvalidBodyTypeError extends MtdError("INVALID_BODY_TYPE", "Expecting text/json or application/json body", UNSUPPORTED_MEDIA_TYPE)
+
+// Create Test State Benefit Errors
+object BenefitTypeFormatError extends MtdError("FORMAT_BENEFIT_TYPE", "The provided benefit type is invalid", BAD_REQUEST)
+
+object RuleStartDateAfterTaxYearEndError
+    extends MtdError("RULE_START_DATE_AFTER_TAX_YEAR_END", "The start date cannot be after the end of the tax year", BAD_REQUEST)
+
+object RuleEndDateBeforeTaxYearStartError
+    extends MtdError("RULE_END_DATE_BEFORE_TAX_YEAR_START", "The end date cannot be before the start of the tax year", BAD_REQUEST)
+
+object RuleBenefitTypeExistsError extends MtdError("RULE_BENEFIT_TYPE_EXISTS", "A benefit of this type has already been created", BAD_REQUEST)
+
+object RuleTaxDeductionNotAllowedError
+    extends MtdError("RULE_TAX_DEDUCTION_NOT_ALLOWED", "A tax deduction is not allowed against this benefit", BAD_REQUEST)
