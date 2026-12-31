@@ -38,6 +38,10 @@ object ValueFormatError extends MtdError("FORMAT_VALUE", "The value must be betw
 
 object DateFormatError extends MtdError("FORMAT_DATE", "The supplied date format is not valid", BAD_REQUEST)
 
+object ContractorNameFormatError extends MtdError("FORMAT_CONTRACTOR_NAME", "The provided contractor name is invalid", BAD_REQUEST)
+
+object EmployerReferenceFormatError extends MtdError("FORMAT_EMPLOYER_REFERENCE", "The provided employer reference number is invalid", BAD_REQUEST)
+
 object StartDateFormatError extends MtdError("FORMAT_START_DATE", "The provided start date is invalid", BAD_REQUEST)
 
 object EndDateFormatError extends MtdError("FORMAT_END_DATE", "The provided end date is invalid", BAD_REQUEST)
@@ -68,6 +72,22 @@ object QuarterlyPeriodTypeFormatError extends MtdError("FORMAT_QUARTERLY_PERIOD_
 // Rule Errors
 object RuleIncorrectOrEmptyBodyError
     extends MtdError("RULE_INCORRECT_OR_EMPTY_BODY_SUBMITTED", "An empty or non-matching body was submitted", BAD_REQUEST)
+
+object RuleUnalignedDeductionsPeriodError
+    extends MtdError("RULE_UNALIGNED_DEDUCTIONS_PERIOD", "The deduction periods do not align with the specified tax year", BAD_REQUEST)
+
+object RuleDeductionsDateRangeInvalidError
+    extends MtdError(
+      "RULE_DEDUCTIONS_DATE_RANGE_INVALID",
+      "The deduction period must start on the 6th of one month and end on the 5th of the following month",
+      BAD_REQUEST
+    )
+
+object RuleDuplicatePeriodError
+    extends MtdError("RULE_DUPLICATE_PERIOD", "More than one deduction period has been supplied or exists for the same month or period", BAD_REQUEST)
+
+object RuleMissingDeductionOrGrossAmountError
+    extends MtdError("RULE_MISSING_DEDUCTION_OR_GROSS_AMOUNT", "At least one of deductionAmount or grossAmountPaid must be supplied", BAD_REQUEST)
 
 object RuleEndBeforeStartDateError extends MtdError("RULE_END_DATE_BEFORE_START_DATE", "The end date is before the start date", BAD_REQUEST)
 

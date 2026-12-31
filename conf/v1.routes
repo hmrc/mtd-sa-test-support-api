@@ -19,3 +19,6 @@ POST        /business/:nino                                     v1.createTestBus
 
 # ITSA Status Routes
 POST        /itsa-status/:nino/:taxYear                         v1.createAmendItsaStatus.CreateAmendItsaStatusController.handleRequest(nino: String, taxYear: String)
+
+# Create CIS Deductions
+POST        /deductions/cis/:nino/:taxYear                       v1.createTestCisDeductions.CreateTestCisDeductionsController.handleRequest(nino: String, taxYear: String)
