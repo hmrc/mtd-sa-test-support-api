@@ -1,0 +1,18 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "title": "Create Test State Benefit",
+  "type": "object",
+  "properties": {
+    "benefitId": {
+      "description": "A unique identifier generated for the state benefit.",
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
+      "example": "a1e8057e-fbbc-47a8-a8b4-78d9f015c253"
+    },
+    "required": [
+      "benefitId"
+    ],
+    "additionalProperties": false
+  }
+}

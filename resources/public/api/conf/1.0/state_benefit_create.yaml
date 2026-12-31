@@ -1,0 +1,96 @@
+post:
+  summary: Create Test State Benefit
+  description: |
+    This endpoint enables you to create test HMRC-held state benefit data for a specified customer and tax year within the Sandbox environment. The data simulates taxable state benefit information reported to HMRC.
+    
+    A National Insurance number and tax year must be provided. This endpoint is only available for tax years 2026-27 onwards. Test data is automatically purged from the database 7 days after creation.
+
+  tags:
+    - State Benefits
+
+  security:
+    - User-Restricted:
+        - write:self-assessment
+
+  parameters:
+    - $ref: './common/pathParameters.yaml#/components/parameters/nino'
+    - $ref: './common/pathParameters.yaml#/components/parameters/taxYearMinimum202627'
+    - $ref: './common/headers.yaml#/components/parameters/acceptHeader'
+    - $ref: './common/headers.yaml#/components/parameters/contentTypeJson'
+    - $ref: './common/headers.yaml#/components/parameters/authorizationWriteScopeHeader'
+
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: './schemas/stateBenefits/create_request.json'
+        example:
+          example-state-benefit-request:
+            $ref: './examples/stateBenefits/create_request.json'
+
+  responses:
+    201:
+      description: Success
+      headers:
+        X-CorrelationId:
+          $ref: './common/headers.yaml#/components/parameters/correlationId'
+        content:
+          application/json:
+            schema:
+              $ref: './schemas/stateBenefits/create_response.json'
+            example:
+              example-state-benefit-response:
+                $ref: './examples/stateBenefits/create_response.json'
+
+    400:
+      description: Bad Request
+      headers:
+        X-CorrelationId:
+          $ref: './common/headers.yaml#/components/parameters/correlationId'
+      content:
+        application/json:
+          schema:
+            $ref: './schemas/error_response.yaml'
+          examples:
+            FORMAT_NINO:
+              $ref: './common/errors.yaml#/components/examples/formatNino'
+            FORMAT_TAX_YEAR:
+              $ref: './common/errors.yaml#/components/examples/formatTaxYear'
+            RULE_TAX_YEAR_RANGE_INVALID:
+              $ref: './common/errors.yaml#/components/examples/ruleTaxYearRangeInvalid'
+            RULE_TAX_YEAR_NOT_SUPPORTED:
+              $ref: './common/errors.yaml#/components/examples/ruleTaxYearNotSupported'
+            FORMAT_BENEFIT_TYPE:
+              $ref: './common/errors.yaml#/components/examples/formatBenefitType'
+            FORMAT_START_DATE:
+              $ref: './common/errors.yaml#/components/examples/formatStartDate'
+            FORMAT_END_DATE:
+              $ref: './common/errors.yaml#/components/examples/formatEndDate'
+            FORMAT_VALUE:
+              $ref: './common/errors.yaml#/components/examples/formatValue'
+            RULE_INCORRECT_OR_EMPTY_BODY_SUBMITTED:
+              $ref: './common/errors.yaml#/components/examples/ruleIncorrectOrEmptyBodySubmitted'
+            RULE_END_DATE_BEFORE_START_DATE:
+              $ref: './common/errors.yaml#/components/examples/ruleEndDateBeforeStartDate'
+            RULE_START_DATE_AFTER_TAX_YEAR_END:
+              $ref: './common/errors.yaml#/components/examples/ruleStartDateAfterTaxYearEnd'
+            RULE_END_DATE_BEFORE_TAX_YEAR_START:
+              $ref: './common/errors.yaml#/components/examples/ruleEndDateBeforeTaxYearStart'
+            RULE_BENEFIT_TYPE_EXISTS:
+              $ref: './common/errors.yaml#/components/examples/ruleBenefitTypeExists'
+            RULE_TAX_DEDUCTION_NOT_ALLOWED:
+              $ref: './common/errors.yaml#/components/examples/ruleTaxDeductionNotAllowed'
+
+    403:
+      description: Forbidden
+      headers:
+        X-CorrelationId:
+          $ref: './common/headers.yaml#/components/parameters/correlationId'
+      content:
+        application/json:
+          schema:
+            $ref: './schemas/error_response.yaml'
+          examples:
+            CLIENT_OR_AGENT_NOT_AUTHORISED:
+              $ref: './common/errors.yaml#/components/examples/clientOrAgentNotAuthorised'
