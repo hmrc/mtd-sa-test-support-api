@@ -195,6 +195,66 @@ components:
         code: DUPLICATE_SUBMITTED_ON
         message: The provided submittedOn values are not unique
 
+    ruleTaxYearNotSupported:
+      description: The specified tax year is not supported. The tax year specified is before the minimum tax year value.
+      value:
+        code: RULE_TAX_YEAR_NOT_SUPPORTED
+        message: The tax year specified does not lie within the supported range
+
+    formatBenefitType:
+      description: The format of the supplied benefit type is not valid.
+      value:
+        code: FORMAT_BENEFIT_TYPE
+        message: The provided benefit type is invalid
+
+    formatStartDate:
+      description: The format of the supplied start date is not valid.
+      value:
+        code: FORMAT_START_DATE
+        message: The provided start date is invalid
+
+    formatEndDate:
+      description: The format of the supplied end date is not valid.
+      value:
+        code: FORMAT_END_DATE
+        message: The provided end date is invalid
+
+    formatValue:
+      description: One or more values have been added with the incorrect format.
+      value:
+        code: FORMAT_VALUE
+        message: The value must be between 0 and 99999999999.99
+
+    ruleEndDateBeforeStartDate:
+      description: The end date is before the start date.
+      value:
+        code: RULE_END_DATE_BEFORE_START_DATE
+        message: The end date must not be before the start date
+
+    ruleStartDateAfterTaxYearEnd:
+      description: The benefit is listed as starting after the tax year ended.
+      value:
+        code: RULE_START_DATE_AFTER_TAX_YEAR_END
+        message: The start date cannot be after the end of the tax year
+
+    ruleEndDateBeforeTaxYearStart:
+      description: The benefit is listed as ending before the tax year began.
+      value:
+        code: RULE_END_DATE_BEFORE_TAX_YEAR_START
+        message: The end date cannot be before the start of the tax year
+
+    ruleBenefitTypeExists:
+      description: The request cannot be made as there is an existing benefit of this type.
+      value:
+        code: RULE_BENEFIT_TYPE_EXISTS
+        message: A benefit of this type has already been created
+
+    ruleTaxDeductionNotAllowed:
+      description: A tax deduction is not allowed for statePension, bereavementAllowance and otherStateBenefits.
+      value:
+        code: RULE_TAX_DEDUCTION_NOT_ALLOWED
+        message: A tax deduction is not allowed against this benefit
+
     # 403
 
     clientOrAgentNotAuthorised:
